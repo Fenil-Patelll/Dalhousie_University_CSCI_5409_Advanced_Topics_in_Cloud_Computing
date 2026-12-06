@@ -1,3 +1,4 @@
+import os
 import grpc
 from botocore.exceptions import NoCredentialsError
 
@@ -7,9 +8,9 @@ import boto3
 from concurrent import futures
 
 
-access_key = 'ASIAVF2E4BTJA262H65A'
-secret_key = 'l1PMEYWukCyjg4bwVTdRCxnmlc78+2evqQHSkc87'
-session_token = 'FwoGZXIvYXdzEH4aDBNCh4f9ZBnKaPzoMSLAAbYInnFRuAawfqv1vU+rOrGS32Z27MK3XmrlRJ9OtxopwVfFiY1iHjrjA/70++1dz29FaCibkOxX+UlGCEggxL20Lu7mRCKKb3UOft5vnIrqkxWZnaAHAGqQOQwkj7TYwT4A0tuYom+Gmld3rcWgjkdjfTavA9AYE82DzIl5AGrKA7a/HjStF6yAK32oxjifBDkhdFFDye6YhCXvFeeJ9hEx5XeFO4xvKrmwcfAd73pTNaxIZp4LXU8jznYEyTX9uyj2mZWkBjItUE6f1ZU2dMItc/J/XXzrUMYgsVM4WcpxD/x30XKZJNOjrBqCOaaxDPSFYDC6'
+access_key = os.environ.get('AWS_ACCESS_KEY_ID')
+secret_key = os.environ.get('AWS_SECRET_ACCESS_KEY')
+session_token = os.environ.get('AWS_SESSION_TOKEN')
 # gRPC server implementation
 class EC2OperationsServicer(computeandstorage_pb2_grpc.EC2OperationsServicer):
     def StoreData(self, request, context):

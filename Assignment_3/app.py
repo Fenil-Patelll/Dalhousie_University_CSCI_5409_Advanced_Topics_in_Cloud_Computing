@@ -1,3 +1,4 @@
+import os
 from flask import Flask, request, jsonify
 import pymysql.cursors
 
@@ -5,10 +6,10 @@ app = Flask(__name__)
 
 # Configure RDS database connection
 db_connection = pymysql.connect(
-    host='cloud-network-db-instance-1.c72wk9knld32.us-east-1.rds.amazonaws.com',  # Database host
-    user='admin',  # Database username
-    password='fenilpatel',  # Database password
-    database='mydb',  # Database name
+    host=os.environ.get('DB_HOST'),  # Database host
+    user=os.environ.get('DB_USER'),  # Database username
+    password=os.environ.get('DB_PASSWORD'),  # Database password
+    database=os.environ.get('DB_NAME', 'mydb'),  # Database name
     cursorclass=pymysql.cursors.DictCursor  # Cursor class to fetch results as dictionaries
 )
 
